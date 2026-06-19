@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 娄毕艳 · 生日快乐 & 端午安康</title>
+<style>
+:root {
+  --gold: #e2b04a;
+  --pink: #e898a0;
+  --purple: #7b5ea7;
+  --card-bg: rgba(30,12,36,0.5);
+  --text: #f5ede0;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  width:100vw; min-height:100vh;
+  background:#1a0826;
+  font-family:"Noto Serif SC","STKaiti","KaiTi","PingFang SC","Microsoft YaHei",sans-serif;
+  overflow-x:hidden; cursor:default;
+  user-select:none; -webkit-tap-highlight-color:transparent;
+}
+
+#cv { position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; }
+#pt { position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+
+/* ═══════════ PARTICLES ═══════════ */
+.pk { position:fixed; pointer-events:none; font-size:26px; z-index:100; animation:pkPop 1.2s ease-out forwards; }
+@keyframes pkPop {
+  0% { transform:scale(0) translateY(0) rotate(0deg); opacity:1; }
+  100% { transform:scale(2) translateY(-120px) rotate(40deg); opacity:0; }
+}
+
+.ff3 {
+  position:fixed; pointer-events:none; z-index:3;
+  width:6px; height:6px; border-radius:50%;
+  background:radial-gradient(circle,#fffde0,rgba(255,220,100,0));
+  box-shadow:0 0 14px #ffd700,0 0 28px rgba(255,200,0,0.5),0 0 44px rgba(255,180,60,0.18);
+}
+.ff3p {
+  position:fixed; pointer-events:none; z-index:3;
+  width:6px; height:6px; border-radius:50%;
+  background:radial-gradient(circle,#ffe0e8,rgba(255,180,200,0));
+  box-shadow:0 0 14px #ffb0c0,0 0 28px rgba(255,130,160,0.5),0 0 44px rgba(255,100,140,0.18);
+}
+
+.lantern {
+  position:fixed; pointer-events:none; z-index:2;
+  animation:lanternRise ease-out forwards;
+}
+@keyframes lanternRise {
+  0% { transform:translateY(0) scale(0.3) rotate(-3deg); opacity:0; }
+  10% { opacity:0.9; }
+  90% { opacity:0.6; }
+  100% { transform:translateY(-95vh) scale(1.2) rotate(3deg); opacity:0; }
+}
+
+.petal {
+  position:fixed; pointer-events:none; z-index:4;
+  animation:petalFall ease-in forwards;
+}
+@keyframes petalFall {
+  0% { transform:translate(0,0) rotate(0deg) scale(0.6); opacity:0; }
+  10% { opacity:0.8; }
+  100% { transform:translate(40px,100vh) rotate(720deg) scale(1); opacity:0; }
+}
+
+/* ═══════════ CARD ═══════════ */
+.card-stage {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  z-index:10; pointer-events:none;
+}
+.card {
+  pointer-events:auto; position:relative;
+  width:90%; max-width:540px;
+  background:linear-gradient(160deg,
+    rgba(26,10,40,0.55) 0%,
+    rgba(36,16,52,0.6) 50%,
+    rgba(26,10,40,0.55) 100%
+  );
+  backdrop-filter:blur(30px); -webkit-backdrop-filter:blur(30px);
+  border:1px solid rgba(230,170,100,0.28);
+  border-radius:26px;
+  padding:42px 36px 36px;
+  text-align:center;
+  box-shadow:
+    0 20px 80px rgba(0,0,0,0.45),
+    0 0 80px rgba(230,160,100,0.07),
+    0 0 180px rgba(200,130,180,0.03),
+    inset 0 1px 0 rgba(255,255,255,0.025);
+  animation:cardIn 1.5s cubic-bezier(0.22,1,0.36,1) both,
+    cardGlow 4.5s ease-in-out 1.6s infinite;
+  overflow:hidden;
+}
+@keyframes cardIn {
+  0% { opacity:0; transform:translateY(60px) scale(0.88); filter:blur(12px); }
+  100% { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+@keyframes cardGlow {
+  0%,100% { border-color:rgba(230,170,100,0.22); box-shadow:0 20px 80px rgba(0,0,0,0.45),0 0 80px rgba(230,160,100,0.05); }
+  50% { border-color:rgba(240,190,130,0.5); box-shadow:0 20px 80px rgba(0,0,0,0.45),0 0 130px rgba(230,160,100,0.12),0 0 60px rgba(200,130,180,0.06); }
+}
+
+.card .icons { font-size:42px; margin-bottom:14px; animation:floatI 3.5s ease-in-out infinite; }
+@keyframes floatI { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+
+.card h1 {
+  font-size:clamp(2.2rem, 7vw, 3.4rem); font-weight:800;
+  background:linear-gradient(135deg,#ffe8a0,#d4a850,#f5c080,#e0a040,#ffe8a0);
+  background-size:300% 300%;
+  -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:goldShimmer 3.2s ease-in-out infinite;
+  margin-bottom:4px; letter-spacing:6px;
+  filter:drop-shadow(0 0 18px rgba(220,160,60,0.45));
+}
+@keyframes goldShimmer { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+.card .name {
+  font-size:1.55rem; color:rgba(240,200,160,0.65);
+  letter-spacing:8px; margin-bottom:5px;
+  text-shadow:0 0 20px rgba(230,170,100,0.3);
+}
+.card .sub {
+  font-size:0.8rem; color:rgba(210,170,130,0.4);
+  letter-spacing:4px; margin-bottom:22px;
+}
+
+.card .wish { font-size:1.02rem; color:var(--text); line-height:2.5; text-align:center; }
+.card .wish .wl {
+  opacity:0; display:block;
+  animation:lineIn 0.7s ease-out forwards;
+  white-space:pre-line;
+}
+@keyframes lineIn {
+  0% { opacity:0; transform:translateY(12px); filter:blur(5px); }
+  100% { opacity:1; transform:translateY(0); filter:blur(0); }
+}
+
+.card .divider {
+  width:80px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(230,180,120,0.6),transparent);
+  margin:20px auto; opacity:0.3;
+}
+
+.card .sig {
+  font-size:0.9rem; color:rgba(230,190,150,0.55);
+  opacity:0; animation:lineIn 0.8s ease-out 7.5s forwards;
+}
+
+@media (max-width:480px) {
+  .card { padding:30px 20px 26px; border-radius:20px; }
+  .card h1 { font-size:1.7rem; }
+  .card .name { font-size:1.2rem; }
+  .card .icons { font-size:34px; }
+  .card .wish { font-size:0.9rem; line-height:2.3; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="cv"></canvas>
+<div id="pt"></div>
+
+<div class="card-stage">
+  <div class="card">
+    <div class="icons">🎂✨🕯️✨🎂</div>
+    <h1>生日快乐</h1>
+    <div class="name">娄毕艳</div>
+    <div class="sub">· 端午安康 · 2026 ·</div>
+    <div class="wish">
+      <span class="wl" style="animation-delay:0.8s;">发小这么多年</span>
+      <span class="wl" style="animation-delay:1.3s;">一起长大的情谊，什么都比不了</span>
+      <span class="wl" style="animation-delay:1.8s;">今天你的生日，必须是最特别的那个</span>
+      <span class="wl" style="animation-delay:2.3s;">🎂 生日快乐，娄毕艳 🎂</span>
+      <span class="wl" style="animation-delay:2.9s;">—— 恰好今天也是端午 ——</span>
+      <span class="wl" style="animation-delay:3.4s;">粽叶裹着糯米的甜</span>
+      <span class="wl" style="animation-delay:3.9s;">龙舟载着顺遂的愿</span>
+      <span class="wl" style="animation-delay:4.4s;">双份的祝福，给独一无二的你</span>
+      <span class="wl" style="animation-delay:4.9s;">愿你新的一岁</span>
+      <span class="wl" style="animation-delay:5.3s;">眼里有光，心里有糖</span>
+      <span class="wl" style="animation-delay:5.7s;">所求皆如愿，所行皆坦途</span>
+      <span class="wl" style="animation-delay:6.2s;">岁岁年年，万喜万般宜 🕯️</span>
+    </div>
+    <div class="divider"></div>
+    <div class="sig">—— 生日快乐 & 端午安康 🌸🐉</div>
+  </div>
+</div>
+
+<script>
+// ╔══════════════════════════════════════════════════════════╗
+// ║  萤火之森 · 烛光生日 · Canvas Scene                  ║
+// ╚══════════════════════════════════════════════════════════╝
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+let W,H,T=0;
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+rs();addEventListener('resize',()=>{rs();initAll();});
+const PI2=Math.PI*2;
+
+// ─── TWILIGHT SKY ───
+function drawSky(){
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#160726');
+  g.addColorStop(0.2,'#1e0e38');
+  g.addColorStop(0.4,'#2a1448');
+  g.addColorStop(0.6,'#3e1e5c');
+  g.addColorStop(0.75,'#5c3468');
+  g.addColorStop(0.9,'#7a4a60');
+  g.addColorStop(1,'#8a5a50');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+
+  // Extra warm glow at horizon
+  const g2=ctx.createRadialGradient(W*0.5,H*0.85,0,W*0.5,H*0.85,W*0.8);
+  g2.addColorStop(0,'rgba(255,160,80,0.08)');
+  g2.addColorStop(0.5,'rgba(255,130,60,0.03)');
+  g2.addColorStop(1,'rgba(255,100,40,0)');
+  ctx.fillStyle=g2;ctx.fillRect(0,0,W,H);
+}
+
+// ─── STARS ───
+let stars=[];
+function initStars(){
+  stars=[];
+  for(let i=0;i<200;i++) stars.push({
+    x:Math.random()*W, y:Math.random()*H*0.6,
+    r:0.2+Math.random()*2, ph:Math.random()*PI2, sp:0.002+Math.random()*0.035
+  });
+}
+function drawStars(){
+  stars.forEach(s=>{
+    const a=0.15+0.85*Math.abs(Math.sin(s.ph+T*s.sp));
+    ctx.fillStyle=`rgba(255,240,255,${a})`;
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,PI2);ctx.fill();
+  });
+}
+
+// ─── FIREFLIES (Canvas) ───
+let fires=[];
+function initFires(){
+  fires=[];
+  for(let i=0;i<100;i++) fires.push({
+    x:Math.random()*W, y:H*0.45+Math.random()*H*0.5,
+    r:0.5+Math.random()*2.5,
+    sx:(Math.random()-0.5)*0.5, sy:-0.1-Math.random()*0.7,
+    ph:Math.random()*PI2, sp:0.003+Math.random()*0.012
+  });
+}
+function drawFires(){
+  fires.forEach(f=>{
+    f.x+=f.sx+Math.sin(T*f.sp+f.ph)*1.8;
+    f.y+=f.sy+Math.cos(T*f.sp*1.3+f.ph)*1.2;
+    if(f.y<-30||f.y>H+30||f.x<-30||f.x>W+30){f.x=Math.random()*W;f.y=H*0.5+Math.random()*H*0.5;}
+    const glow=0.25+0.75*Math.abs(Math.sin(T*0.004+f.ph));
+    const rg=f.ph%1<0.7;
+    const str=`rgba(${rg?'255,235,140':'255,190,210'},${glow})`;
+    ctx.fillStyle=str;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,PI2);ctx.fill();
+    if(glow>0.8){ctx.fillStyle=str.replace(`${glow})`,(glow*0.35).toFixed(2)+')');ctx.beginPath();ctx.arc(f.x,f.y,f.r*3,0,PI2);ctx.fill();}
+  });
+}
+
+// ─── WISH LANTERNS ───
+let lanterns=[];
+function initLanterns(){
+  lanterns=[];
+  for(let i=0;i<8;i++) lanterns.push({
+    x:Math.random()*W, y:H*0.6+Math.random()*H*0.35,
+    sy:0.2+Math.random()*0.5, ph:Math.random()*PI2,
+    sz:0.5+Math.random()*1, wobble:0.3+Math.random()*0.7
+  });
+}
+function drawLantern(l){
+  ctx.save();ctx.translate(l.x,l.y);ctx.scale(l.sz,l.sz);
+  ctx.rotate(Math.sin(T*0.0015+l.ph)*0.15);
+  // Lantern body
+  const g=ctx.createLinearGradient(0,-12,0,12);
+  g.addColorStop(0,'rgba(255,120,60,0.5)');
+  g.addColorStop(0.5,'rgba(255,200,80,0.55)');
+  g.addColorStop(1,'rgba(255,120,60,0.5)');
+  ctx.fillStyle=g;
+  ctx.beginPath();ctx.ellipse(0,0,8,14,0,0,PI2);ctx.fill();
+  // Glow
+  const gl=ctx.createRadialGradient(0,0,3,0,0,20);
+  gl.addColorStop(0,'rgba(255,220,100,0.45)');
+  gl.addColorStop(0.5,'rgba(255,180,60,0.12)');
+  gl.addColorStop(1,'rgba(255,140,40,0)');
+  ctx.fillStyle=gl;ctx.beginPath();ctx.arc(0,0,20,0,PI2);ctx.fill();
+  // Top cap
+  ctx.fillStyle='rgba(180,120,60,0.6)';
+  ctx.fillRect(-6,-16,12,3);
+  // Bottom cap
+  ctx.fillRect(-6,13,12,2);
+  ctx.restore();
+}
+function updateLanterns(){
+  lanterns.forEach(l=>{
+    l.y-=l.sy;l.x+=Math.sin(T*0.001+l.ph)*l.wobble;
+    if(l.y<-60){l.y=H*0.55+Math.random()*H*0.4;l.x=Math.random()*W;}
+  });
+}
+
+// ─── CAKE ───
+let cakeY=0, cakePhase=0;
+function drawCake(){
+  const cx=W*0.5, cy=H*0.64+cakeY;
+  ctx.save();ctx.translate(cx,cy);
+  const sc=Math.min(W/700,1.2);
+  ctx.scale(sc,sc);
+
+  // Cake base
+  const bg=ctx.createLinearGradient(0,-30,0,30);
+  bg.addColorStop(0,'#f5e6d0');bg.addColorStop(1,'#d4b896');
+  ctx.fillStyle=bg;ctx.fillRect(-48,0,96,36);
+  ctx.strokeStyle='rgba(180,140,100,0.4)';ctx.lineWidth=1;
+  ctx.strokeRect(-48,0,96,36);
+
+  // Cake top layer
+  const tg=ctx.createLinearGradient(0,-20,0,10);
+  tg.addColorStop(0,'#faf0e0');tg.addColorStop(1,'#ead4b8');
+  ctx.fillStyle=tg;ctx.fillRect(-40,-14,80,18);
+  ctx.strokeStyle='rgba(180,140,100,0.35)';ctx.strokeRect(-40,-14,80,18);
+
+  // Frosting drips
+  ctx.fillStyle='#faf2e5';
+  for(let i=-36;i<=36;i+=9){
+    ctx.beginPath();ctx.arc(i,-14,4,PI2,0);ctx.fill();
+  }
+
+  // Candles
+  const candles=[{x:-22,h:18,c:'#f0c0c0'},{x:-8,h:20,c:'#f5d0a0'},{x:6,h:22,c:'#f0c0c0'},{x:20,h:18,c:'#f5d0a0'}];
+  candles.forEach((c,i)=>{
+    ctx.fillStyle=c.c;ctx.fillRect(c.x-2,-14-c.h,4,c.h);
+    // Flame
+    const fl=0.6+0.4*Math.sin(T*0.008+i*1.7+cakePhase);
+    const fg=ctx.createRadialGradient(c.x,-16-c.h,0,c.x,-16-c.h,8);
+    fg.addColorStop(0,'rgba(255,240,180,0.85)');
+    fg.addColorStop(0.3,`rgba(255,200,60,${0.7*fl})`);
+    fg.addColorStop(0.7,`rgba(255,140,30,${0.3*fl})`);
+    fg.addColorStop(1,'rgba(255,80,20,0)');
+    ctx.fillStyle=fg;
+    ctx.beginPath();ctx.moveTo(c.x,-18-c.h);
+    ctx.quadraticCurveTo(c.x-4,-10-c.h,c.x,-12-c.h);
+    ctx.quadraticCurveTo(c.x+4,-10-c.h,c.x,-18-c.h);
+    ctx.fill();
+    // Flame glow
+    const fg2=ctx.createRadialGradient(c.x,-16-c.h,1,c.x,-16-c.h,14);
+    fg2.addColorStop(0,`rgba(255,220,100,${0.25*fl})`);
+    fg2.addColorStop(1,'rgba(255,160,40,0)');
+    ctx.fillStyle=fg2;ctx.beginPath();ctx.arc(c.x,-16-c.h,14,0,PI2);ctx.fill();
+  });
+
+  // Plate
+  ctx.strokeStyle='rgba(200,170,140,0.3)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.ellipse(0,36,52,8,0,0,PI2);ctx.stroke();
+
+  ctx.restore();
+}
+
+// ─── DRAGON BOAT SILHOUETTE ───
+let boatX=0;
+function drawBoat(){
+  if(boatX===0)boatX=W+60;
+  boatX-=0.5;if(boatX<-200)boatX=W+60;
+  const bx=boatX, by=H*0.74;
+  const sc=0.55;
+  ctx.save();ctx.translate(bx,by);ctx.scale(sc,sc);
+
+  // Hull
+  ctx.fillStyle='rgba(40,20,10,0.5)';
+  ctx.beginPath();ctx.moveTo(-80,6);
+  ctx.quadraticCurveTo(-70,-6,-40,-8);
+  ctx.lineTo(40,-8);
+  ctx.quadraticCurveTo(70,-6,80,6);
+  ctx.quadraticCurveTo(60,2,20,8);
+  ctx.lineTo(-20,8);
+  ctx.quadraticCurveTo(-60,2,-80,6);
+  ctx.fill();
+
+  // Dragon head
+  ctx.fillStyle='rgba(60,30,10,0.55)';
+  ctx.beginPath();ctx.moveTo(70,-8);
+  ctx.quadraticCurveTo(90,-12,100,-2);
+  ctx.quadraticCurveTo(95,5,82,6);
+  ctx.lineTo(70,4);ctx.closePath();ctx.fill();
+
+  // Horns
+  ctx.strokeStyle='rgba(80,40,15,0.5)';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(90,-6);ctx.lineTo(100,-20);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(86,-8);ctx.lineTo(94,-24);ctx.stroke();
+
+  // Paddles
+  for(let i=-40;i<=30;i+=25){
+    const pa=Math.sin(T*0.004+i)*0.3;
+    ctx.strokeStyle='rgba(180,140,100,0.35)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(i,8+Math.sin(pa+0.3)*5);
+    ctx.quadraticCurveTo(i+5+Math.sin(pa)*4,16,i+8+Math.sin(pa+0.2)*3,26);
+    ctx.stroke();
+    ctx.fillStyle='rgba(200,160,120,0.3)';
+    ctx.beginPath();ctx.ellipse(i+8+Math.sin(pa+0.2)*3,27,4,1.5,-0.2,0,PI2);ctx.fill();
+  }
+
+  ctx.restore();
+}
+
+// ─── GOLDEN PARTICLES ───
+let gps=[];
+function initGps(){
+  gps=[];
+  for(let i=0;i<80;i++) gps.push({
+    x:Math.random()*W, y:Math.random()*H,
+    r:0.3+Math.random()*2, sy:-0.1-Math.random()*0.6,
+    sx:(Math.random()-0.5)*0.25, ph:Math.random()*PI2, a:0.1+Math.random()*0.45
+  });
+}
+function drawGps(){
+  gps.forEach(p=>{
+    p.y+=p.sy;p.x+=p.sx;
+    if(p.y<-20||p.x<-20||p.x>W+20){p.y=H+20;p.x=Math.random()*W;}
+    const a=p.a*(0.3+0.7*Math.sin(T*0.003+p.ph));
+    ctx.fillStyle=`rgba(255,240,180,${a})`;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,PI2);ctx.fill();
+  });
+}
+
+// ─── MAIN RENDER ───
+function draw(ts){
+  T=ts;
+  drawSky();
+  drawStars();
+
+  // Cabin glow
+  const cg=ctx.createRadialGradient(W*0.5,H*0.6,0,W*0.5,H*0.55,W*0.7);
+  cg.addColorStop(0,'rgba(255,220,120,0.06)');
+  cg.addColorStop(0.4,'rgba(255,180,80,0.025)');
+  cg.addColorStop(1,'rgba(255,140,50,0)');
+  ctx.fillStyle=cg;ctx.fillRect(0,0,W,H);
+
+  drawBoat();
+  drawFires();
+  updateLanterns();lanterns.forEach(drawLantern);
+  drawCake();
+  drawGps();
+
+  requestAnimationFrame(draw);
+}
+
+function initAll(){initStars();initFires();initLanterns();initGps();}
+initAll();
+requestAnimationFrame(draw);
+
+// ╔══════════════════════════════════════════════════════════╗
+// ║  CSS PARTICLES & INTERACTIONS                          ║
+// ╚══════════════════════════════════════════════════════════╝
+const PT=document.getElementById('pt');
+const BK=['🎂','🕯️','🎉','🎊','🌸','✨','🌟','💫','🎀','🎁','🧁','💝'];
+
+// ─── Firefly (gold) ───
+function spFirefly(x,y){
+  const el=document.createElement('div');el.className='ff3';
+  const uid='ff'+Date.now()+Math.floor(Math.random()*1e6);
+  const dx=-40+Math.random()*80, dy=-30-Math.random()*90;
+  const st=document.createElement('style');
+  st.textContent=`@keyframes ${uid}{0%,100%{transform:translate(0,0) scale(1);opacity:0.06}25%{transform:translate(${dx*0.6}px,${dy}px) scale(2);opacity:0.95}50%{transform:translate(${-dx*0.3}px,${dy*1.5}px) scale(0.7);opacity:0.2}75%{transform:translate(${dx*0.8}px,${dy*0.6}px) scale(1.7);opacity:0.85}}`;
+  document.head.appendChild(st);
+  el.style.cssText=`left:${x}px;top:${y}px;animation:${uid} ${2+Math.random()*5}s ease-in-out`;
+  PT.appendChild(el);
+  setTimeout(()=>{el.remove();st.remove();},8000);
+}
+
+// ─── Firefly (pink) ───
+function spFireflyPink(x,y){
+  const el=document.createElement('div');el.className='ff3p';
+  const uid='ffp'+Date.now()+Math.floor(Math.random()*1e6);
+  const dx=-35+Math.random()*70, dy=-25-Math.random()*80;
+  const st=document.createElement('style');
+  st.textContent=`@keyframes ${uid}{0%,100%{transform:translate(0,0) scale(1);opacity:0.05}25%{transform:translate(${dx*0.5}px,${dy}px) scale(2.2);opacity:0.9}50%{transform:translate(${-dx*0.25}px,${dy*1.4}px) scale(0.6);opacity:0.18}75%{transform:translate(${dx*0.7}px,${dy*0.5}px) scale(1.8);opacity:0.8}}`;
+  document.head.appendChild(st);
+  el.style.cssText=`left:${x}px;top:${y}px;animation:${uid} ${2.5+Math.random()*4.5}s ease-in-out`;
+  PT.appendChild(el);
+  setTimeout(()=>{el.remove();st.remove();},8000);
+}
+
+// ─── Lantern ───
+function spLantern(x,y){
+  const el=document.createElement('div');el.className='lantern';
+  const uid='ln'+Date.now()+Math.floor(Math.random()*1e6);
+  const drift=-50+Math.random()*100, dur=8+Math.random()*10;
+  const st=document.createElement('style');
+  st.textContent=`@keyframes ${uid}{0%{transform:translateY(0) scale(0.3) rotate(-2deg);opacity:0}10%{opacity:0.85}90%{opacity:0.5}100%{transform:translateY(-100vh) scale(1.3) translateX(${drift}px) rotate(4deg);opacity:0}}`;
+  document.head.appendChild(st);
+  el.innerHTML=[...Array(dur)].fill('<svg width="18" height="28" viewBox="0 0 18 28"><ellipse cx="9" cy="14" rx="8" ry="12" fill="rgba(255,150,50,0.5)"/><rect x="3" y="2" width="12" height="2" rx="1" fill="rgba(180,120,50,0.55)"/><rect x="3" y="25" width="12" height="1.5" rx="0.5" fill="rgba(180,120,50,0.5)"/></svg>');
+  el.style.cssText=`left:${x}px;top:${y}px;animation:${uid} ${dur}s ease-out forwards`;
+  PT.appendChild(el);
+  setTimeout(()=>{el.remove();st.remove();},dur*1000+1000);
+}
+
+// ─── Petal ───
+function spPetal(x,y){
+  const el=document.createElement('div');el.className='petal';
+  const uid='pt'+Date.now()+Math.floor(Math.random()*1e6);
+  const dur=5+Math.random()*8;
+  const drift=10+Math.random()*80;
+  const st=document.createElement('style');
+  st.textContent=`@keyframes ${uid}{0%{transform:translate(0,0) rotate(0deg) scale(0.5);opacity:0}8%{opacity:0.7}100%{transform:translate(${drift}px,105vh) rotate(${360+Math.random()*360}deg) scale(1.1);opacity:0}}`;
+  document.head.appendChild(st);
+  const colors=['rgba(255,180,200,0.45)','rgba(255,200,210,0.4)','rgba(255,160,180,0.45)','rgba(240,180,190,0.4)'];
+  el.innerHTML=`<svg width="14" height="14" viewBox="0 0 14 14"><ellipse cx="7" cy="7" rx="7" ry="3.5" transform="rotate(45 7 7)" fill="${colors[Math.floor(Math.random()*colors.length)]}"/></svg>`;
+  el.style.cssText=`left:${x}px;top:${y}px;animation:${uid} ${dur}s ease-in forwards`;
+  PT.appendChild(el);
+  setTimeout(()=>{el.remove();st.remove();},dur*1000+500);
+}
+
+// ─── SPARKLE ───
+function spSparkle(x,y){
+  const s=document.createElement('div');s.className='pk';s.textContent=BK[Math.floor(Math.random()*BK.length)];
+  const a=Math.random()*PI2, d=25+Math.random()*90;
+  s.style.cssText=`left:${x+Math.cos(a)*d}px;top:${y+Math.sin(a)*d}px;animation-delay:${Math.random()*0.3}s`;
+  document.body.appendChild(s);setTimeout(()=>s.remove(),1300);
+}
+
+// ╔══════════════════════════════════════════════════════════╗
+// ║  CLICK INTERACTION                                     ║
+// ╚══════════════════════════════════════════════════════════╝
+document.addEventListener('click',e=>{
+  const cx=e.clientX, cy=e.clientY;
+  for(let i=0;i<14;i++)spSparkle(cx,cy);
+  for(let i=0;i<15;i++)spFirefly(cx+(Math.random()-0.5)*50,cy+(Math.random()-0.5)*50);
+  for(let i=0;i<15;i++)spFireflyPink(cx+(Math.random()-0.5)*50,cy+(Math.random()-0.5)*50);
+  for(let i=0;i<4;i++)spLantern(cx+(Math.random()-0.5)*80,cy);
+  for(let i=0;i<12;i++)spPetal(cx+(Math.random()-0.5)*60,cy);
+});
+
+// ╔══════════════════════════════════════════════════════════╗
+// ║  AMBIENT SPAWNERS                                      ║
+// ╚══════════════════════════════════════════════════════════╝
+setInterval(()=>{spFirefly(Math.random()*W,Math.random()*H);},300);
+setInterval(()=>{spFireflyPink(Math.random()*W,Math.random()*H);},500);
+setInterval(()=>{spLantern(Math.random()*W*0.8+W*0.1,H*0.5+Math.random()*H*0.45);},4500);
+setInterval(()=>{spPetal(Math.random()*W,Math.random()*H*0.25);},1800);
+
+// Initial burst
+setTimeout(()=>{
+  for(let i=0;i<6;i++)setTimeout(()=>spLantern(W*0.1+Math.random()*W*0.8,H*0.55+Math.random()*H*0.35),i*500);
+  for(let i=0;i<15;i++)setTimeout(()=>spPetal(Math.random()*W,Math.random()*H*0.3),i*300);
+},1800);
+
+console.log('🎂 娄毕艳，生日快乐！端午安康！🐉🌸');
+console.log('✨ 点击屏幕释放天灯和花瓣~');
+</script>
+</body>
+</html>
